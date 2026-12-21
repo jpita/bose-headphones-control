@@ -41,7 +41,7 @@ paid Apple Developer Program.
 - Control ANC, ambient level, and wind block on editable profiles
 - Tune the three-band equalizer
 - Create, edit, activate, and clear supported profile slots
-- Rename the headphones and change supported settings such as sidetone and voice prompts
+- Rename the headphones and change supported settings such as sidetone, voice prompts, and auto-off on the Swift-only Mac app
 - Show battery, firmware, connection status, and button mapping
 - Reconnect after a Bluetooth drop and verify every supported write
 - Send raw BMAP packets for protocol work
@@ -133,7 +133,7 @@ npm run make:swift-native
 open "release/Bose-Headphones-Control-Swift-0.1.0-arm64.dmg"
 ```
 
-The original native app is unchanged and remains available through `npm run make:native`.
+The Swift-only app can set the auto-off timer. The Python-backed native app remains available through `npm run make:native`.
 
 ## Linux on Arch or Omarchy
 
@@ -193,7 +193,7 @@ Do not expose the HTTP service to another network interface unless you understan
 npm test
 ```
 
-The suite uses fake headphone connections to test recovery, API reads and verified writes, profile safety, request protection, desktop backend shutdown, Swift BMAP framing, and the iPhone BLE request path (connect rejection, mode write/read-back, and BLE segmentation). It also checks Electron syntax and both Swift targets. Real Bluetooth transport changes still require a manual headset smoke test.
+The suite uses fake headphone connections to test recovery, API reads and verified writes, profile safety, request protection, desktop backend shutdown, and Swift BMAP framing. The iPhone checks use a mock for connect rejection, mode write and read-back, and BLE segmentation. The GitHub Actions workflow also builds the iPhone app. Real Bluetooth transport changes still require a manual headset smoke test.
 
 ## Options
 
